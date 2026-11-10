@@ -1,2 +1,2 @@
-home/*/.*
-*/vbox*
+home/*/.cache
+home/*/.local/share/containers
