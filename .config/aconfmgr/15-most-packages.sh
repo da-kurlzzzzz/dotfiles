@@ -1,3 +1,4 @@
+#!/usr/bin/bash
 # Base System & Hardware
 AddPackage base
 AddPackage linux
@@ -25,16 +26,17 @@ AddPackage ethtool
 AddPackage f2fs-tools
 AddPackage grub
 AddPackage hdparm
-AddPackage intel-media-driver
 AddPackage linux-firmware
 AddPackage lshw
 AddPackage usbutils
-AddPackage vulkan-intel
 AddPackage acpi
 AddPackage wol
 AddPackage --foreign blueberry
 AddPackage --foreign mkinitcpio-firmware
-AddPackage --foreign rtl8821ce-dkms-git
+if [[ "$HOSTNAME" == knight ]]
+then
+    AddPackage --foreign rtl8821ce-dkms-git
+fi
 AddPackage fwupd
 
 # Desktop Environment & UI
@@ -73,7 +75,14 @@ AddPackage slurp
 AddPackage sway
 AddPackage sway-contrib
 AddPackage swayidle
-AddPackage swaylock
+
+if [[ "$HOSTNAME" == cyborg ]]
+then
+    AddPackage --foreign swaylock-fprintd-git
+else
+    AddPackage swaylock
+fi
+
 AddPackage wireplumber
 AddPackage wmctrl
 AddPackage xdg-desktop-portal-gtk
@@ -283,6 +292,7 @@ AddPackage --foreign openshot
 #AddPackage --foreign hypnotix
 AddPackage mkvtoolnix-cli
 AddPackage libreoffice-still
+AddPackage --foreign hyphen-ru
 AddPackage xreader
 AddPackage djvulibre
 #echo optional for xreader
@@ -297,6 +307,7 @@ AddPackage --foreign pekka-kana-2
 AddPackage --foreign gtypist
 AddPackage --foreign typespeed
 AddPackage dwarffortress
+AddPackage --foreign activate-linux
 AddPackage moonlight-qt
 AddPackage wine
 AddPackage wine-mono
@@ -471,11 +482,29 @@ AddPackage cpupower
 AddPackage hypnotix
 AddPackage hyprland
 AddPackage impala
-AddPackage intel-ucode
-# not for chimera
+
+if [[ "$HOSTNAME" == chimera || "$HOSTNAME" == cyborg ]]
+then
+    AddPackage amd-ucode
+else
+    AddPackage intel-ucode
+    AddPackage xf86-video-intel
+    AddPackage intel-media-driver
+    AddPackage vulkan-intel
+fi
+
 AddPackage libvncserver
-AddPackage mesa
-# not for chimera and soldier
+
+if [[ "$HOSTNAME" == chimera ]]
+then
+    AddPackage nvidia-open
+elif [[ "$HOSTNAME" == soldier ]]
+then
+    AddPackage --foreign nvidia-390xx-dkms
+else
+    AddPackage mesa
+fi
+
 AddPackage monitoring-plugins
 AddPackage neatvnc
 AddPackage ntfsprogs
@@ -487,7 +516,6 @@ AddPackage ueberzugpp
 AddPackage w3m
 AddPackage wev
 AddPackage wiremix
-AddPackage xf86-video-intel
 AddPackage --foreign aconfmgr-git
 AddPackage --foreign betterdiscord-installer
 AddPackage --foreign browsh
@@ -497,9 +525,41 @@ AddPackage --foreign metapac
 AddPackage --foreign miraclecast-git
 AddPackage --foreign remmina-plugin-rdesktop
 AddPackage --foreign remotemouse
-AddPackage --foreign rocketchat-desktop
+AddPackage --foreign rocketchat-client-bin
 AddPackage bluez-hid2hci
-#AddPackage --foreign nvidia-390xx-dkms
-# for soldier
-#AddPackage nvidia-open
-# for chimera
+
+
+AddPackage btop
+AddPackage cpuinfo
+AddPackage drawio-desktop
+AddPackage dunst
+AddPackage jdk-openjdk
+AddPackage kdenlive
+AddPackage keepalived
+AddPackage keepassxc
+AddPackage movit
+AddPackage samba
+AddPackage systemd
+AddPackage thunderbird
+AddPackage virtualbox-host-dkms
+AddPackage --foreign ca-certificates-russian-root
+AddPackage --foreign hollywood
+AddPackage --foreign videomass
+AddPackage --foreign vmware-keymaps
+AddPackage --foreign vmware-workstation
+AddPackage --foreign yandex-browser
+AddPackage zabbix-agent2
+
+if [[ "$HOSTNAME" == cyborg ]]
+then
+    # local
+    AddPackage --foreign activemq-cpp
+    AddPackage --foreign apache-artemis
+    AddPackage --foreign klnagent64
+    AddPackage --foreign libfprint-focaltech
+    AddPackage --foreign sakura-agent
+
+    AddPackage --foreign apache-karaf
+    AddPackage --foreign webkit2gtk
+    AddPackage fprintd
+fi
