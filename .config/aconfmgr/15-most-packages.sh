@@ -254,7 +254,7 @@ AddPackage tmux
 #echo prefix+I to install all
 AddPackage lynx
 AddPackage cmatrix
-AddPackage --foreign neofetch
+AddPackage fastfetch
 AddPackage onefetch
 AddPackage --foreign tty-clock
 AddPackage screenkey
@@ -302,7 +302,8 @@ AddPackage python-weasyprint
 #echo optional for pandoc-cli
 AddPackage translate-shell
 AddPackage steam
-AddPackage --foreign rogue
+# site borked right now
+#AddPackage --foreign rogue
 AddPackage --foreign pekka-kana-2
 AddPackage --foreign gtypist
 AddPackage --foreign typespeed
@@ -340,7 +341,6 @@ AddPackage --foreign vk-messenger-bin
 AddPackage --foreign zoom
 #echo log into account
 AddPackage chromium
-AddPackage --foreign skypeforlinux-bin
 
 # Security & Privacy
 AddPackage tor
@@ -563,3 +563,25 @@ then
     AddPackage --foreign webkit2gtk
     AddPackage fprintd
 fi
+
+
+# # Start chrony for time keeping
+# SystemdEnable chrony /usr/lib/systemd/system/chronyd.service
+# 
+# # Enable avahi, installing dbus aliases and sockets but do not start it automatically at boot
+# SystemdEnable --no-wanted-by avahi /usr/lib/systemd/system/avahi-daemon.service
+# SystemdEnable avahi /usr/lib/systemd/system/avahi-daemon.socket
+# 
+# # Install your own custom unit that does not come from a package
+# CopyFile /etc/systemd/system/mycustomservice.service
+# SystemdEnable --from-file /etc/systemd/system/mycustomservice.service
+# 
+# # Install a service that is parameterised
+# SystemdEnable --name syncthing@myusername.service syncthing /usr/lib/systemd/system/syncthing@.service
+# 
+# # Install a user service globally on the system
+# SystemdEnable --type user wireplumber /usr/lib/systemd/user/wireplumber.service
+# 
+# # Mask a service: Pacman already runs ldconfig after updating/installing packages, so
+# # this is useless and just slows down the boot.
+# SystemdMask ldconfig.service
